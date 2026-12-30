@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Jogo da Kelly — Aventura Premium</title>
-<meta name="theme-color" content="#071630"><link rel="manifest" href="manifest.webmanifest?v=5">
+<meta name="theme-color" content="#071630"><link rel="manifest" href="manifest.webmanifest?v=6">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#071630;font-family:Arial,Helvetica,sans-serif;touch-action:none;user-select:none}
@@ -23,19 +23,19 @@ h1{margin:4px 0;font-size:34px}.sub{font-weight:700;line-height:1.4}
 #aviso{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:10px 16px;font-weight:900;display:none;text-align:center;box-shadow:0 8px 24px #0009}
 #fim{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#07163099;padding:16px}
 @media(max-height:500px){.card{padding:8px}.card img{height:92px}h1{font-size:24px}.sub{font-size:13px}.big{padding:9px 20px;font-size:16px}}
-@media(max-width:600px){h1{font-size:28px}.card img{height:150px}.pill{font-size:12px;padding:6px 8px}#objetivo{font-size:11px}.ctl{width:60px;height:60px}.ctl.maior{width:70px;height:70px}}
+@media(max-width:600px){.hud{flex-wrap:wrap}#objetivo{order:5;flex-basis:100%}h1{font-size:28px}.card img{height:150px}.pill{font-size:12px;padding:6px 8px}#objetivo{font-size:11px}.ctl{width:60px;height:60px}.ctl.maior{width:70px;height:70px}}
 </style></head><body><div id="wrap">
 <canvas id="jogo"></canvas>
 <div class="hud" style="display:none"><div class="pill" id="fase">Fase 1</div><div class="pill" id="objetivo">Objetivo: pegue as flores e chegue na bandeira</div><div class="pill" id="pontos">⭐ 0 ❤️ 3</div>
 <button class="topbtn" id="pausar">Pausar</button><button class="topbtn" id="som">Som: ligado</button></div>
-<div id="erro" style="display:none;position:absolute;left:12px;right:12px;bottom:12px;background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:12px;font-weight:800;text-align:center;z-index:9">Algo falhou ao abrir o jogo. Toque em recarregar.<br><button class="big" onclick="location.href=location.pathname+'?v=5'">Recarregar o jogo</button></div>
+<div id="erro" style="display:none;position:absolute;left:12px;right:12px;bottom:12px;background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:12px;font-weight:800;text-align:center;z-index:9">Algo falhou ao abrir o jogo. Toque em recarregar.<br><button class="big" onclick="location.href=location.pathname+'?v=6'">Recarregar o jogo</button></div>
 <noscript><div style="position:absolute;inset:0;background:#fff8e1;color:#071630;padding:24px;font-weight:800;text-align:center">Ative o JavaScript do navegador para jogar o Jogo da Kelly.</div></noscript>
 <div id="aviso">⚠️ BURACO NA FRENTE — PULA!</div>
-<div id="menu"><div class="card"><img src="assets/kelly-0.webp?v=5" alt="Kelly">
+<div id="menu"><div class="card"><img src="assets/kelly-0.webp?v=6" alt="Kelly">
 <h1>Jogo da Kelly</h1><div class="sub">Aventura Premium em Avaré<br>Ande, corra, pule, pegue flores, estrelas e corações, cumprimente os amigos e chegue na bandeira em 3 fases.</div>
 <button class="big" id="jogar">▶ Jogar</button><br><button class="big" id="instalar">Instalar jogo</button>
 <div class="sub">Botões: ◀ ▶ andar • Correr • Pular</div></div></div>
-<div id="fim"><div class="card"><img src="assets/kelly-5.webp?v=5" alt="Kelly comemorando"><h1 id="fimTitulo">Você venceu!</h1><div class="sub" id="fimTexto"></div><button class="big" id="deNovo">Jogar de novo</button></div></div>
+<div id="fim"><div class="card"><img src="assets/kelly-5.webp?v=6" alt="Kelly comemorando"><h1 id="fimTitulo">Você venceu!</h1><div class="sub" id="fimTexto"></div><button class="big" id="deNovo">Jogar de novo</button></div></div>
 <div id="controles"><div class="grupo"><button class="ctl maior" id="esq">◀<br>Andar</button><button class="ctl maior" id="dir">▶<br>Andar</button></div>
 <div class="grupo"><button class="ctl" id="correr">Correr</button><button class="ctl maior" id="pular">Pular</button></div></div>
 </div>
@@ -44,12 +44,11 @@ window.addEventListener('error',function(){var e=document.getElementById('erro')
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this}}
 const cv=document.getElementById('jogo'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
-const imgs={};function carregarImg(n){const i=new Image();i.src=(n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp')+'?v=5';imgs[n]=i}
-carregarImg('fundo');carregarImg('kelly-0');
-const restoImgs=['kelly-1','kelly-2','kelly-3','kelly-4','kelly-5','amigo-0','amigo-1','amigo-2','amigo-3'];
-restoImgs.forEach(n=>{imgs[n]=new Image()});
-function carregarResto(){restoImgs.forEach(n=>{if(!imgs[n].src)imgs[n].src='assets/'+n+'.webp?v=5'})}
-if('requestIdleCallback' in window)requestIdleCallback(carregarResto,{timeout:2500});else setTimeout(carregarResto,1200);
+const imgs={};function carregarImg(n){const i=new Image();i.src=(n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp')+'?v=6';imgs[n]=i}
+carregarImg('fundo');
+const restoImgs=['kelly-0','kelly-1','kelly-2','kelly-3','kelly-4','kelly-5','amigo-0','amigo-1','amigo-2','amigo-3'];
+restoImgs.forEach(n=>carregarImg(n));
+function carregarResto(){restoImgs.forEach(n=>{if(!imgs[n].src)carregarImg(n)})}
 const FASES=[
  {nome:'Fase 1 — Terraço Florido',meta:8,cor:'#ff5f9e',itens:'🌸'},
  {nome:'Fase 2 — Jardim das Estrelas',meta:10,cor:'#ffd23f',itens:'⭐'},
@@ -75,7 +74,7 @@ function montar(){
  document.getElementById('objetivo').textContent='Objetivo: pegue '+f.meta+' '+f.itens+' e chegue na bandeira 🏁';
  atualizarHud();
 }
-function chaoY(){return H-92}
+function chaoY(){return H-(W<H?158:112)}
 function atualizarHud(){document.getElementById('pontos').textContent='⭐ '+pontos+'  ❤️ '+vidas+'  '+FASES[fase].itens+' '+pegos+'/'+FASES[fase].meta}
 // Áudio gerado no aparelho; para ao pausar/sair
 let AC=null,musicaTimer=null,nota=0;
@@ -86,11 +85,16 @@ function pararMusica(){if(musicaTimer)clearInterval(musicaTimer);musicaTimer=nul
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pararMusica()}else if(estado==='jogando'&&!pausado)iniciarMusica()});
 addEventListener('pagehide',pararMusica);
 function falar(txt,x,y){balao={txt,x,y};balaoT=2.4}
-function pular(){if(estado!=='jogando'||pausado)return;if(kelly.noChao){kelly.vy=-760;kelly.noChao=false;tom(660,.18,'sine',.1)}}
-function ligarBotao(id,chave){const b=document.getElementById(id);const on=e=>{e.preventDefault();teclas[chave]=true};const off=e=>{e.preventDefault();teclas[chave]=false};
- b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)}
+function pular(){if(estado!=='jogando'||pausado)return;if(kelly.noChao){kelly.vy=880;kelly.noChao=false;tom(660,.18,'sine',.1)}}
+function ligarBotao(id,chave){const b=document.getElementById(id);
+ const on=e=>{if(e.cancelable)e.preventDefault();teclas[chave]=true;b.style.background='#d4af37';b.style.color='#071630'};
+ const off=e=>{if(e&&e.cancelable)e.preventDefault();teclas[chave]=false;b.style.background='';b.style.color=''};
+ ['pointerdown','touchstart','mousedown'].forEach(ev=>b.addEventListener(ev,on,{passive:false}));
+ ['pointerup','pointercancel','pointerleave','touchend','touchcancel','mouseup','mouseleave'].forEach(ev=>b.addEventListener(ev,off,{passive:false}))}
 ligarBotao('esq','esq');ligarBotao('dir','dir');ligarBotao('correr','correr');
-document.getElementById('pular').addEventListener('pointerdown',e=>{e.preventDefault();pular()});
+let ultimoPulo=0;function pularToque(e){if(e.cancelable)e.preventDefault();const agora=Date.now();if(agora-ultimoPulo<350)return;ultimoPulo=agora;pular()}
+['pointerdown','touchstart','mousedown','click'].forEach(ev=>document.getElementById('pular').addEventListener(ev,pularToque,{passive:false}));
+document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')teclas.esq=true;if(e.key==='ArrowRight')teclas.dir=true;if(e.key==='Shift')teclas.correr=true;if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();pular()}});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft')teclas.esq=false;if(e.key==='ArrowRight')teclas.dir=false;if(e.key==='Shift')teclas.correr=false});
 function comecar(){carregarResto();fase=0;pontos=0;vidas=3;montar();estado='jogando';pausado=false;
@@ -118,12 +122,12 @@ function atualizar(dt){
  if(teclas.esq)mov-=1;if(teclas.dir)mov+=1; // esquerda vai para esquerda, direita para direita
  if(mov!==0){kelly.dir=mov;kelly.x+=mov*vel*dt;kelly.anim+=dt*(teclas.correr?13:9)}
  kelly.x=Math.max(50,Math.min(3680,kelly.x));
- kelly.vy+=2100*dt;kelly.y+=kelly.vy*dt; // y = altura acima do chão
- // colisão plataformas: y da plataforma = altura dela
- let apoio=0,sobreBuraco=buracos.some(b=>kelly.x>b.x+25&&kelly.x<b.x+b.w-25);
- plats.forEach(p=>{if(kelly.x>p.x-10&&kelly.x<p.x+p.w+10&&p.y<=kelly.y+30&&p.y>apoio)apoio=p.y});
+ const yAntes=kelly.y;
+ kelly.vy-=2200*dt;kelly.y+=kelly.vy*dt; // y = altura acima do chão; subir é positivo
+ let apoio=-999,sobreBuraco=buracos.some(b=>kelly.x>b.x+25&&kelly.x<b.x+b.w-25);
+ plats.forEach(p=>{if(kelly.x>p.x-10&&kelly.x<p.x+p.w+10&&p.y<=yAntes+2&&p.y>apoio)apoio=p.y});
  if(sobreBuraco&&apoio===0)apoio=-999;
- if(kelly.y<=apoio&&kelly.vy>=0){kelly.y=apoio;kelly.vy=0;kelly.noChao=true}else kelly.noChao=false;
+ if(kelly.vy<=0&&kelly.y<=apoio){kelly.y=apoio;kelly.vy=0;kelly.noChao=true}else kelly.noChao=false;
  if(kelly.y<-260){perderVida();return}
  if(kelly.inv>0)kelly.inv-=dt;
  cam=Math.max(0,Math.min(3800-W,kelly.x-W*0.38));
@@ -158,17 +162,20 @@ function desenhar(){
  itens.forEach(it=>{if(it.pego)return;const bob=Math.sin(tempo*3+it.faseAnim)*8;ctx.font='40px Arial';ctx.textAlign='center';
   ctx.shadowColor='#ffd23f';ctx.shadowBlur=16;ctx.fillText(it.tipo,it.x,gy-it.y+bob);ctx.shadowBlur=0});
  // amigos
- amigos.forEach(a=>{const im=imgs[a.img];const bob=Math.abs(Math.sin(tempo*4+a.anim))*7;const ah=148,aw=ah*(im.naturalWidth/Math.max(1,im.naturalHeight));
+ amigos.forEach(a=>{const im=imgs[a.img];const bob=Math.abs(Math.sin(tempo*4+a.anim))*7;const ah=Math.min(160,Math.max(115,H*0.2)),aw=ah*(im.naturalWidth/Math.max(1,im.naturalHeight));
   if(im.complete&&im.naturalWidth>0)ctx.drawImage(im,a.x-aw/2,gy-ah-bob,aw,ah);ctx.font='900 14px Arial';ctx.fillStyle='#071630';
   ctx.fillStyle='rgba(255,248,225,.92)';ctx.beginPath();ctx.roundRect(a.x-42,gy-ah-38-bob,84,24,12);ctx.fill();ctx.fillStyle='#071630';ctx.fillText('Amigo(a)',a.x,gy-ah-21-bob)});
  // Kelly
  let pose='kelly-0';
  if(!kelly.noChao)pose='kelly-4';else if(teclas.esq||teclas.dir)pose=teclas.correr?'kelly-3':(Math.floor(kelly.anim)%2?'kelly-1':'kelly-2');
- const im=imgs[pose];const kh=178,kw=kh*(im.naturalWidth/Math.max(1,im.naturalHeight));
+ const im=imgs[pose];const kh=Math.min(195,Math.max(140,H*0.25)),kw=kh*(im.naturalWidth/Math.max(1,im.naturalHeight));
  ctx.save();ctx.translate(kelly.x,gy-kelly.y);if(kelly.dir<0)ctx.scale(-1,1);
  if(kelly.inv>0&&Math.floor(tempo*10)%2)ctx.globalAlpha=.45;
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,4,52,12,0,0,7);ctx.fill();
- if(im.complete&&im.naturalWidth>0)ctx.drawImage(im,-kw/2,-kh,kw,kh);ctx.restore();
+ const imOk=(im.complete&&im.naturalWidth>0)?im:imgs['kelly-0'];
+ if(imOk&&imOk.complete&&imOk.naturalWidth>0){const w2=kh*(imOk.naturalWidth/imOk.naturalHeight);ctx.drawImage(imOk,-w2/2,-kh,w2,kh)}
+ else{ctx.fillStyle='#f2c29b';ctx.beginPath();ctx.arc(0,-kh+28,26,0,7);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(-30,-kh+48,60,kh*0.42);ctx.fillStyle='#7b1e4d';ctx.fillRect(-30,-kh*0.42,60,kh*0.24);ctx.fillStyle='#f2c29b';ctx.fillRect(-26,-kh*0.18,18,kh*0.18);ctx.fillRect(8,-kh*0.18,18,kh*0.18)}
+ ctx.restore();
  ctx.font='900 15px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(7,22,48,.9)';ctx.beginPath();ctx.roundRect(kelly.x-38,gy-kelly.y-kh-34,76,25,12);ctx.fill();
  ctx.fillStyle='#ffe27a';ctx.fillText('Kelly',kelly.x,gy-kelly.y-kh-16);
  // balão de fala
@@ -181,7 +188,7 @@ function desenhar(){
 }
 function loop(t){const dt=Math.min(.033,(t-ultimo)/1000||0);ultimo=t;atualizar(dt);desenhar();requestAnimationFrame(loop)}
 montar();requestAnimationFrame(loop);
-// v5: sem service worker. Remove o velho e limpa caches para nao travar no celular.
+// v6: sem service worker. Remove o velho e limpa caches para nao travar no celular.
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}
 if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});
 </script></body></html>
