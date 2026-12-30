@@ -22,10 +22,11 @@ h1{margin:4px 0;font-size:34px}.sub{font-weight:700;line-height:1.4}
 .ctl:active{background:#d4af37;color:#071630}.ctl.maior{width:78px;height:78px}
 #aviso{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:10px 16px;font-weight:900;display:none;text-align:center;box-shadow:0 8px 24px #0009}
 #fim{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#07163099;padding:16px}
+@media(max-height:500px){.card{padding:8px}.card img{height:92px}h1{font-size:24px}.sub{font-size:13px}.big{padding:9px 20px;font-size:16px}}
 @media(max-width:600px){h1{font-size:28px}.card img{height:150px}.pill{font-size:12px;padding:6px 8px}#objetivo{font-size:11px}.ctl{width:60px;height:60px}.ctl.maior{width:70px;height:70px}}
 </style></head><body><div id="wrap">
 <canvas id="jogo"></canvas>
-<div class="hud"><div class="pill" id="fase">Fase 1</div><div class="pill" id="objetivo">Objetivo: pegue as flores e chegue na bandeira</div><div class="pill" id="pontos">⭐ 0 ❤️ 3</div>
+<div class="hud" style="display:none"><div class="pill" id="fase">Fase 1</div><div class="pill" id="objetivo">Objetivo: pegue as flores e chegue na bandeira</div><div class="pill" id="pontos">⭐ 0 ❤️ 3</div>
 <button class="topbtn" id="pausar">Pausar</button><button class="topbtn" id="som">Som: ligado</button></div>
 <div id="aviso">⚠️ BURACO NA FRENTE — PULA!</div>
 <div id="menu"><div class="card"><img src="assets/kelly-0.png" alt="Kelly">
@@ -76,7 +77,7 @@ function pararMusica(){if(musicaTimer)clearInterval(musicaTimer);musicaTimer=nul
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pararMusica()}else if(estado==='jogando'&&!pausado)iniciarMusica()});
 addEventListener('pagehide',pararMusica);
 function falar(txt,x,y){balao={txt,x,y};balaoT=2.4}
-function pular(){if(estado!=='jogando'||pausado)return;if(kelly.noChao){kelly.vy=-880;kelly.noChao=false;tom(660,.18,'sine',.1)}}
+function pular(){if(estado!=='jogando'||pausado)return;if(kelly.noChao){kelly.vy=-760;kelly.noChao=false;tom(660,.18,'sine',.1)}}
 function ligarBotao(id,chave){const b=document.getElementById(id);const on=e=>{e.preventDefault();teclas[chave]=true};const off=e=>{e.preventDefault();teclas[chave]=false};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)}
 ligarBotao('esq','esq');ligarBotao('dir','dir');ligarBotao('correr','correr');
@@ -84,7 +85,7 @@ document.getElementById('pular').addEventListener('pointerdown',e=>{e.preventDef
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')teclas.esq=true;if(e.key==='ArrowRight')teclas.dir=true;if(e.key==='Shift')teclas.correr=true;if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();pular()}});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft')teclas.esq=false;if(e.key==='ArrowRight')teclas.dir=false;if(e.key==='Shift')teclas.correr=false});
 function comecar(){fase=0;pontos=0;vidas=3;montar();estado='jogando';pausado=false;
- document.getElementById('menu').style.display='none';document.getElementById('fim').style.display='none';
+ document.getElementById('menu').style.display='none';document.querySelector('.hud').style.display='flex';document.getElementById('fim').style.display='none';
  document.getElementById('controles').style.display='flex';document.getElementById('pausar').textContent='Pausar';
  audio();iniciarMusica();falar('Oi! Eu sou a Kelly!',kelly.x,190)}
 document.getElementById('jogar').onclick=comecar;document.getElementById('deNovo').onclick=comecar;
@@ -148,13 +149,13 @@ function desenhar(){
  itens.forEach(it=>{if(it.pego)return;const bob=Math.sin(tempo*3+it.faseAnim)*8;ctx.font='40px Arial';ctx.textAlign='center';
   ctx.shadowColor='#ffd23f';ctx.shadowBlur=16;ctx.fillText(it.tipo,it.x,gy-it.y+bob);ctx.shadowBlur=0});
  // amigos
- amigos.forEach(a=>{const im=imgs[a.img];const bob=Math.abs(Math.sin(tempo*4+a.anim))*7;const ah=175,aw=ah*(im.naturalWidth/Math.max(1,im.naturalHeight));
+ amigos.forEach(a=>{const im=imgs[a.img];const bob=Math.abs(Math.sin(tempo*4+a.anim))*7;const ah=148,aw=ah*(im.naturalWidth/Math.max(1,im.naturalHeight));
   if(im.complete)ctx.drawImage(im,a.x-aw/2,gy-ah-bob,aw,ah);ctx.font='900 14px Arial';ctx.fillStyle='#071630';
   ctx.fillStyle='rgba(255,248,225,.92)';ctx.beginPath();ctx.roundRect(a.x-42,gy-ah-38-bob,84,24,12);ctx.fill();ctx.fillStyle='#071630';ctx.fillText('Amigo(a)',a.x,gy-ah-21-bob)});
  // Kelly
  let pose='kelly-0';
  if(!kelly.noChao)pose='kelly-4';else if(teclas.esq||teclas.dir)pose=teclas.correr?'kelly-3':(Math.floor(kelly.anim)%2?'kelly-1':'kelly-2');
- const im=imgs[pose];const kh=215,kw=kh*(im.naturalWidth/Math.max(1,im.naturalHeight));
+ const im=imgs[pose];const kh=178,kw=kh*(im.naturalWidth/Math.max(1,im.naturalHeight));
  ctx.save();ctx.translate(kelly.x,gy-kelly.y);if(kelly.dir<0)ctx.scale(-1,1);
  if(kelly.inv>0&&Math.floor(tempo*10)%2)ctx.globalAlpha=.45;
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,4,52,12,0,0,7);ctx.fill();
