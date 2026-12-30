@@ -76,8 +76,8 @@ function chaoY(){return H-92}
 function atualizarHud(){document.getElementById('pontos').textContent='⭐ '+pontos+'  ❤️ '+vidas+'  '+FASES[fase].itens+' '+pegos+'/'+FASES[fase].meta}
 // Áudio gerado no aparelho; para ao pausar/sair
 let AC=null,musicaTimer=null,nota=0;
-function audio(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
-function tom(f,d=.16,tipo='sine',vol=.12){if(!somLigado)return;try{const a=audio(),o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function audio(){try{if(!AC){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;AC=new Ctx()}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function tom(f,d=.16,tipo='sine',vol=.12){if(!somLigado)return;try{const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
 function iniciarMusica(){pararMusica();if(!somLigado)return;const notas=[523,587,659,784,659,587,523,440];musicaTimer=setInterval(()=>{if(estado==='jogando'&&!pausado)tom(notas[nota++%notas.length],.28,'triangle',.045)},340)}
 function pararMusica(){if(musicaTimer)clearInterval(musicaTimer);musicaTimer=null}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pararMusica()}else if(estado==='jogando'&&!pausado)iniciarMusica()});
