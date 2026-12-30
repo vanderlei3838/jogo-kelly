@@ -1,0 +1,4 @@
+const C='jogo-kelly-v1';const A=['./','index.html','manifest.webmanifest','assets/fundo.jpg','assets/kelly-0.png','assets/kelly-1.png','assets/kelly-2.png','assets/kelly-3.png','assets/kelly-4.png','assets/kelly-5.png','assets/amigo-0.png','assets/amigo-1.png','assets/amigo-2.png','assets/amigo-3.png','assets/icon-192.png','assets/icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});
