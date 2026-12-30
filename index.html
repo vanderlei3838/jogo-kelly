@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Jogo da Kelly — Aventura Premium</title>
-<meta name="theme-color" content="#071630"><link rel="manifest" href="manifest.webmanifest?v=7">
+<meta name="theme-color" content="#071630"><link rel="manifest" href="manifest.webmanifest?v=8">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#071630;font-family:Arial,Helvetica,sans-serif;touch-action:none;user-select:none}
@@ -28,14 +28,14 @@ h1{margin:4px 0;font-size:34px}.sub{font-weight:700;line-height:1.4}
 <canvas id="jogo"></canvas>
 <div class="hud" style="display:none"><div class="pill" id="fase">Fase 1</div><div class="pill" id="objetivo">Objetivo: pegue as flores e chegue na bandeira</div><div class="pill" id="pontos">⭐ 0 ❤️ 3</div>
 <button class="topbtn" id="pausar">Pausar</button><button class="topbtn" id="som">Som: ligado</button></div>
-<div id="erro" style="display:none;position:absolute;left:12px;right:12px;bottom:12px;background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:12px;font-weight:800;text-align:center;z-index:9">Algo falhou ao abrir o jogo. Toque em recarregar.<br><button class="big" onclick="location.href=location.pathname+'?v=7'">Recarregar o jogo</button></div>
+<div id="erro" style="display:none;position:absolute;left:12px;right:12px;bottom:12px;background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:12px;font-weight:800;text-align:center;z-index:9">Algo falhou ao abrir o jogo. Toque em recarregar.<br><button class="big" onclick="location.href=location.pathname+'?v=8'">Recarregar o jogo</button></div>
 <noscript><div style="position:absolute;inset:0;background:#fff8e1;color:#071630;padding:24px;font-weight:800;text-align:center">Ative o JavaScript do navegador para jogar o Jogo da Kelly.</div></noscript>
 <div id="aviso">⚠️ BURACO NA FRENTE — PULA!</div>
-<div id="menu"><div class="card"><img src="assets/kelly-0.webp?v=7" alt="Kelly">
-<h1>Jogo da Kelly</h1><div class="sub">Aventura Premium em Avaré<br>Ande, corra, pule, pegue flores, estrelas e corações, cumprimente os amigos com o Vanderlei, amigo da Kelly, e chegue na bandeira em 3 fases.</div>
+<div id="menu"><div class="card"><img src="assets/kelly-0.webp?v=8" alt="Kelly">
+<h1>Jogo da Kelly</h1><div class="sub">Aventura Premium em Avaré<br>Ande, corra, pule, pegue flores, estrelas e corações, cumprimente os amigos e chegue na bandeira em 3 fases.</div>
 <button class="big" id="jogar">▶ Jogar</button><br><button class="big" id="instalar">Instalar jogo</button>
 <div class="sub">Botões: ◀ ▶ andar • Correr • Pular</div></div></div>
-<div id="fim"><div class="card"><img src="assets/kelly-5.webp?v=7" alt="Kelly comemorando"><h1 id="fimTitulo">Você venceu!</h1><div class="sub" id="fimTexto"></div><button class="big" id="deNovo">Jogar de novo</button></div></div>
+<div id="fim"><div class="card"><img src="assets/kelly-5.webp?v=8" alt="Kelly comemorando"><h1 id="fimTitulo">Você venceu!</h1><div class="sub" id="fimTexto"></div><button class="big" id="deNovo">Jogar de novo</button></div></div>
 <div id="controles"><div class="grupo"><button class="ctl maior" id="esq">◀<br>Andar</button><button class="ctl maior" id="dir">▶<br>Andar</button></div>
 <div class="grupo"><button class="ctl" id="correr">Correr</button><button class="ctl maior" id="pular">Pular</button></div></div>
 </div>
@@ -44,9 +44,9 @@ window.addEventListener('error',function(){var e=document.getElementById('erro')
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this}}
 const cv=document.getElementById('jogo'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
-const imgs={};function carregarImg(n){const i=new Image();i.src=(n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp')+'?v=7';imgs[n]=i}
+const imgs={};function carregarImg(n){const i=new Image();i.src=(n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp')+'?v=8';imgs[n]=i}
 carregarImg('fundo');
-const restoImgs=['kelly-0','kelly-1','kelly-2','kelly-3','kelly-4','kelly-5','amigo-0','amigo-1','amigo-2','amigo-3','vanderlei-rosto'];
+const restoImgs=['kelly-0','kelly-1','kelly-2','kelly-3','kelly-4','kelly-5','amigo-0','amigo-1','amigo-2','amigo-3'];
 restoImgs.forEach(n=>carregarImg(n));
 function carregarResto(){restoImgs.forEach(n=>{if(!imgs[n].src)carregarImg(n)})}
 const FASES=[
@@ -54,11 +54,11 @@ const FASES=[
  {nome:'Fase 2 — Jardim das Estrelas',meta:10,cor:'#ffd23f',itens:'⭐'},
  {nome:'Fase 3 — Pôr do Sol Premium',meta:12,cor:'#ff4757',itens:'❤️'}];
 let estado='menu',fase=0,pontos=0,vidas=3,pegos=0,cam=0,tempo=0,ultimo=0,pausado=false,somLigado=true;
-let kelly,itens,plats,buracos,amigos,balao=null,balaoT=0,vanderlei={x:40,y:0,vy:0,dir:1,anim:0,falaT:5,acena:0};
+let kelly,itens,plats,buracos,amigos,balao=null,balaoT=0;
 const teclas={esq:false,dir:false,correr:false};
 function montar(){
  const f=FASES[fase];pegos=0;cam=0;
- vanderlei={x:35,y:0,vy:0,dir:1,anim:0,falaT:6,acena:2};kelly={x:140,y:0,vy:0,dir:1,noChao:true,anim:0,inv:0,seguro:140,comemora:0};
+ kelly={x:140,y:0,vy:0,dir:1,noChao:true,anim:0,inv:0,seguro:140,comemora:0};
  plats=[];buracos=[];itens=[];amigos=[];
  const larg=3800;
  buracos=[{x:1080,w:110},{x:2080,w:120},{x:3020,w:110}];
@@ -67,9 +67,10 @@ function montar(){
  // plataformas elevadas alcançáveis (pulo sobe ~205px): degraus baixos, nunca parede sem saída
  [[520,120],[800,120],[1400,125],[1720,125],[2380,125],[2680,125],[3280,125]].forEach(p=>plats.push({x:p[0],y:p[1],w:240,elev:true}));
  for(let i=0;i<f.meta+6;i++){let px=420+i*205;const py=[70,170,70,170][i%4];buracos.forEach(b=>{if(px>b.x-40&&px<b.x+b.w+40)px=b.x+b.w+90});itens.push({x:px,y:py,pego:false,tipo:i%5===4?'💛':f.itens,faseAnim:Math.random()*6})}
- const falas=['Oi, Kelly!','Que linda aventura!','Vai, Kelly!','Você consegue!'];
- const resp=['Oi! Tudo bem?','Obrigada!','Vamos lá!','Chego na bandeira!'];
- const posAmigos=[650,1500,2450,3350];for(let i=0;i<4;i++)amigos.push({x:posAmigos[i],img:'amigo-'+i,fala:falas[i],resp:resp[i],falou:false,anim:Math.random()*6,interagindo:0,dir:-1,base:posAmigos[i]});
+ const falas=['Oi, Kelly!','Que linda aventura!','Vai, Kelly!','Você consegue!','Chegou! Parabéns, Kelly!'];
+ const resp=['Oi! Tudo bem?','Obrigada!','Vamos lá!','Estou quase lá!','Cheguei! Obrigada!'];
+ const posAmigos=[620,1520,2450,3300,3490];
+ for(let i=0;i<posAmigos.length;i++){const j=(i+fase)%4;amigos.push({x:posAmigos[i],img:'amigo-'+j,fala:falas[i],resp:resp[i],falou:false,anim:Math.random()*6,interagindo:0,dir:-1,base:posAmigos[i],cor:['#ff5f9e','#2fbf71','#3f8cff','#ffb020','#9b5cff'][i]})}
  document.getElementById('fase').textContent=f.nome;
  document.getElementById('objetivo').textContent='Objetivo: pegue '+f.meta+' '+f.itens+' e chegue na bandeira 🏁';
  atualizarHud();
@@ -84,7 +85,7 @@ function iniciarMusica(){pararMusica();if(!somLigado)return;const notas=[523,587
 function pararMusica(){if(musicaTimer)clearInterval(musicaTimer);musicaTimer=null}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pararMusica()}else if(estado==='jogando'&&!pausado)iniciarMusica()});
 addEventListener('pagehide',pararMusica);
-function falar(txt,x,y){balao={txt,x,y};balaoT=2.4}
+function falar(txt,x,y,quem){balao={txt,x,y,quem:quem||null};balaoT=2.6}
 function pular(){if(estado!=='jogando'||pausado)return;if(kelly.noChao){kelly.vy=1000;kelly.noChao=false;tom(660,.18,'sine',.1)}}
 function ligarBotao(id,chave){const b=document.getElementById(id);
  const on=e=>{if(e.cancelable)e.preventDefault();teclas[chave]=true;b.style.background='#d4af37';b.style.color='#071630'};
@@ -132,22 +133,13 @@ function atualizar(dt){
  if(kelly.noChao&&kelly.y===0&&!sobreBuraco&&kelly.x>kelly.seguro&&!buracos.some(b=>kelly.x>b.x-320&&kelly.x<b.x+b.w))kelly.seguro=kelly.x;
  if(kelly.comemora>0)kelly.comemora-=dt;
  if(kelly.inv>0)kelly.inv-=dt;
- // Vanderlei, amigo da Kelly: acompanha andando, pula os buracos e interage
- const alvoV=kelly.x-88;const distV=alvoV-vanderlei.x;
- if(Math.abs(distV)>18){vanderlei.dir=distV>0?1:-1;vanderlei.x+=Math.sign(distV)*Math.min(Math.abs(distV),(teclas.correr?455:300)*dt);vanderlei.anim+=dt*10}
- const sobreBuracoV=buracos.some(b=>vanderlei.x>b.x-55&&vanderlei.x<b.x+b.w);
- if(sobreBuracoV&&vanderlei.y===0)vanderlei.vy=1000;
- vanderlei.vy-=2200*dt;vanderlei.y+=vanderlei.vy*dt;
- if(vanderlei.y<=0&&!buracos.some(b=>vanderlei.x>b.x+10&&vanderlei.x<b.x+b.w-10)){vanderlei.y=0;vanderlei.vy=0}
- if(vanderlei.y<-150){vanderlei.x=kelly.seguro-90;vanderlei.y=0;vanderlei.vy=0}
- if(vanderlei.acena>0)vanderlei.acena-=dt;
- vanderlei.falaT-=dt;if(vanderlei.falaT<=0){vanderlei.falaT=9;vanderlei.acena=2;const frasesV=['Vamos, Kelly! Eu vou com você!','Cuidado com o buraco, Kelly!','Você consegue, Kelly!'];falar(frasesV[Math.floor(Math.random()*frasesV.length)],vanderlei.x,215)}
  cam=Math.max(0,Math.min(3800-W,kelly.x-W*0.44));
  document.getElementById('aviso').style.display=buracos.some(b=>b.x-kelly.x>0&&b.x-kelly.x<430)?'block':'none';
  itens.forEach(it=>{if(!it.pego&&Math.abs(it.x-kelly.x)<62&&Math.abs(it.y-(kelly.y+95))<105){it.pego=true;pegos++;pontos+=it.tipo==='💛'?50:20;tom(988,.16);atualizarHud()}});
- amigos.forEach(a=>{const perto=Math.abs(a.x-kelly.x)<230;
-  if(perto){a.interagindo=2.6;a.dir=kelly.x<a.x?-1:1;a.x+=Math.sin(tempo*6+a.anim)*22*dt; // pula/dança de alegria ao ver a Kelly
-   if(!a.falou){a.falou=true;falar(a.fala,a.x,215);tom(740,.15);setTimeout(()=>{if(estado==='jogando'){falar(a.resp,kelly.x,215);kelly.comemora=1.4;vanderlei.acena=2;tom(880,.18);setTimeout(()=>{if(estado==='jogando')falar('Isso aí, Kelly!',vanderlei.x,215)},1100)}},1200)}}
+ amigos.forEach(a=>{const dist=a.x-kelly.x;const perto=Math.abs(dist)<360;
+  if(perto){a.interagindo=3;a.dir=kelly.x<a.x?-1:1;
+   if(Math.abs(dist)>125)a.x+=Math.sign(dist)*-95*dt; // vem ao encontro da Kelly
+   if(!a.falou){a.falou=true;falar(a.fala,a.x,225,a);tom(740,.15);setTimeout(()=>{if(estado==='jogando'){falar(a.resp,kelly.x,225,kelly);kelly.comemora=1.4;tom(880,.18)}},1200)}}
   else if(a.interagindo>0)a.interagindo-=dt;});
  if(balaoT>0)balaoT-=dt;
  if(kelly.x>3580){if(pegos>=FASES[fase].meta)proximaFase();else{kelly.x=3580;falar('Faltam '+(FASES[fase].meta-pegos)+' '+FASES[fase].itens+'!',kelly.x,205)}}
@@ -181,36 +173,15 @@ function desenhar(){
  // amigos
  amigos.forEach(a=>{const im=imgs[a.img];const ativo=a.interagindo>0;const bob=Math.abs(Math.sin(tempo*(ativo?9:4)+a.anim))*(ativo?20:7);const ah=Math.min(160,Math.max(115,H*0.2)),aw=ah*(im.naturalWidth/Math.max(1,im.naturalHeight));
   ctx.save();ctx.translate(a.x,gy-bob);ctx.rotate(Math.sin(tempo*(ativo?9:3)+a.anim)*(ativo?.09:.03));if(a.dir>0)ctx.scale(-1,1);
-  if(im.complete&&im.naturalWidth>0)ctx.drawImage(im,-aw/2,-ah,aw,ah);ctx.restore();
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,4+bob,42,10,0,0,7);ctx.fill();
+  if(im.complete&&im.naturalWidth>0)ctx.drawImage(im,-aw/2,-ah,aw,ah);
+  else{ctx.fillStyle='#f2c29b';ctx.beginPath();ctx.arc(0,-ah+26,25,0,7);ctx.fill();ctx.fillStyle='#2b1a12';ctx.beginPath();ctx.arc(0,-ah+16,26,Math.PI,0);ctx.fill();
+   ctx.fillStyle=a.cor;ctx.beginPath();ctx.roundRect(-27,-ah+50,54,ah*0.42,14);ctx.fill();
+   ctx.strokeStyle='#f2c29b';ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(24,-ah+62);ctx.lineTo(46,-ah+30);ctx.stroke();ctx.beginPath();ctx.moveTo(-24,-ah+62);ctx.lineTo(-42,-ah+92);ctx.stroke();
+   ctx.fillStyle='#123a7a';ctx.fillRect(-24,-ah*0.34,20,ah*0.34);ctx.fillRect(5,-ah*0.34,20,ah*0.34)}
+  ctx.restore();
   if(ativo){ctx.font='30px Arial';ctx.textAlign='center';ctx.fillText('👋',a.x+52,gy-ah-8-bob+Math.sin(tempo*10)*5);ctx.fillText('💛',a.x-52,gy-ah-22-bob)}});
 
- // Vanderlei — avatarzinho amigo da Kelly, andando/pulando/acenando de verdade
- (function(){const vx=vanderlei.x,vy=gy-vanderlei.y;const passo=Math.sin(vanderlei.anim)*16;const noAr=vanderlei.y>2;
-  ctx.save();ctx.translate(vx,vy);ctx.scale(.84,.84);ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,4,44,10,0,0,7);ctx.fill();
-  ctx.strokeStyle='#8a5a3b';ctx.lineWidth=15;ctx.lineCap='round';
-  // pernas andando / pulando
-  ctx.beginPath();ctx.moveTo(-10,-58);ctx.lineTo(-10+(noAr?-18:passo),noAr?-18:0);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(12,-58);ctx.lineTo(12+(noAr?20:-passo),noAr?-24:0);ctx.stroke();
-  // tênis
-  ctx.fillStyle='#071630';ctx.beginPath();ctx.ellipse(-10+(noAr?-18:passo),noAr?-16:2,15,7,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(12+(noAr?20:-passo),noAr?-22:2,15,7,0,0,7);ctx.fill();
-  // bermuda e regata branca
-  ctx.fillStyle='#123a7a';ctx.beginPath();ctx.roundRect(-27,-82,54,34,9);ctx.fill();
-  ctx.fillStyle='#ffffff';ctx.strokeStyle='#d4af37';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(-29,-138,58,62,14);ctx.fill();ctx.stroke();
-  // braços: um acenando quando interage, outro balançando ao andar
-  ctx.strokeStyle='#a06a42';ctx.lineWidth=13;
-  const acenando=vanderlei.acena>0;
-  ctx.beginPath();ctx.moveTo(24,-128);ctx.lineTo(acenando?52:38,acenando?-172+Math.sin(tempo*12)*10:-92+passo*.5);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(-24,-128);ctx.lineTo(-38,-92-passo*.5);ctx.stroke();
-  ctx.fillStyle='#a06a42';ctx.beginPath();ctx.arc(acenando?54:38,acenando?-176+Math.sin(tempo*12)*10:-90+passo*.5,9,0,7);ctx.fill();
-  if(acenando){ctx.font='26px Arial';ctx.textAlign='center';ctx.fillText('👋',66,-188+Math.sin(tempo*12)*6)}
-  // rosto do avatar dele (boné branco e barba) em círculo
-  const rosto=imgs['vanderlei-rosto'];
-  ctx.save();ctx.beginPath();ctx.arc(0,-168,40,0,7);ctx.clip();
-  if(rosto&&rosto.complete&&rosto.naturalWidth>0)ctx.drawImage(rosto,-40,-208,80,80);else{ctx.fillStyle='#a06a42';ctx.fillRect(-40,-208,80,80)}
-  ctx.restore();ctx.strokeStyle='#d4af37';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-168,40,0,7);ctx.stroke();
-  ctx.restore();
-  ctx.font='900 15px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(7,22,48,.92)';ctx.beginPath();ctx.roundRect(vx-52,vy-212,104,25,12);ctx.fill();
-  ctx.fillStyle='#ffe27a';ctx.fillText('Vanderlei',vx,vy-194)})();
  // Kelly
  let pose='kelly-0';
  if(kelly.comemora>0&&kelly.noChao)pose='kelly-5';else if(!kelly.noChao)pose='kelly-4';else if(teclas.esq||teclas.dir)pose=teclas.correr?'kelly-3':(Math.floor(kelly.anim)%2?'kelly-1':'kelly-2');
@@ -225,7 +196,7 @@ function desenhar(){
  ctx.font='900 15px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(7,22,48,.9)';ctx.beginPath();ctx.roundRect(kelly.x-44,gy-kelly.y-kh-36,88,27,12);ctx.fill();
  ctx.fillStyle='#ffe27a';ctx.fillText('Kelly',kelly.x,gy-kelly.y-kh-16);
  // balão de fala
- if(balao&&balaoT>0){ctx.font='900 17px Arial';const tw=ctx.measureText(balao.txt).width+28;const bx=balao.x,by=gy-balao.y-70;
+ if(balao&&balaoT>0){ctx.font='900 17px Arial';const tw=ctx.measureText(balao.txt).width+28;const bx=balao.quem?balao.quem.x:balao.x,by=gy-balao.y-70;
   ctx.fillStyle='#fff';ctx.strokeStyle='#d4af37';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(bx-tw/2,by-30,tw,42,16);ctx.fill();ctx.stroke();
   ctx.beginPath();ctx.moveTo(bx-8,by+12);ctx.lineTo(bx+8,by+12);ctx.lineTo(bx,by+28);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();
   ctx.fillStyle='#071630';ctx.fillText(balao.txt,bx,by-2)}
@@ -234,7 +205,7 @@ function desenhar(){
 }
 function loop(t){const dt=Math.min(.033,(t-ultimo)/1000||0);ultimo=t;atualizar(dt);desenhar();requestAnimationFrame(loop)}
 montar();requestAnimationFrame(loop);
-// v7: sem service worker. Remove o velho e limpa caches para nao travar no celular.
+// v8: sem service worker. Remove o velho e limpa caches para nao travar no celular.
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}
 if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});
 </script></body></html>
