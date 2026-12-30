@@ -38,7 +38,7 @@ h1{margin:4px 0;font-size:34px}.sub{font-weight:700;line-height:1.4}
 <div class="grupo"><button class="ctl" id="correr">Correr</button><button class="ctl maior" id="pular">Pular</button></div></div>
 </div>
 <script>
-if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this}}
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this}}
 const cv=document.getElementById('jogo'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
 const imgs={};function carregarImg(n){const i=new Image();i.src=n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp';imgs[n]=i}
