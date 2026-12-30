@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Jogo da Kelly — Aventura Premium</title>
-<meta name="theme-color" content="#071630"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071630"><link rel="manifest" href="manifest.webmanifest?v=5">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#071630;font-family:Arial,Helvetica,sans-serif;touch-action:none;user-select:none}
@@ -28,24 +28,27 @@ h1{margin:4px 0;font-size:34px}.sub{font-weight:700;line-height:1.4}
 <canvas id="jogo"></canvas>
 <div class="hud" style="display:none"><div class="pill" id="fase">Fase 1</div><div class="pill" id="objetivo">Objetivo: pegue as flores e chegue na bandeira</div><div class="pill" id="pontos">⭐ 0 ❤️ 3</div>
 <button class="topbtn" id="pausar">Pausar</button><button class="topbtn" id="som">Som: ligado</button></div>
+<div id="erro" style="display:none;position:absolute;left:12px;right:12px;bottom:12px;background:#b00020;color:#fff;border:3px solid #fff;border-radius:16px;padding:12px;font-weight:800;text-align:center;z-index:9">Algo falhou ao abrir o jogo. Toque em recarregar.<br><button class="big" onclick="location.href=location.pathname+'?v=5'">Recarregar o jogo</button></div>
+<noscript><div style="position:absolute;inset:0;background:#fff8e1;color:#071630;padding:24px;font-weight:800;text-align:center">Ative o JavaScript do navegador para jogar o Jogo da Kelly.</div></noscript>
 <div id="aviso">⚠️ BURACO NA FRENTE — PULA!</div>
-<div id="menu"><div class="card"><img src="assets/kelly-0.webp" alt="Kelly">
+<div id="menu"><div class="card"><img src="assets/kelly-0.webp?v=5" alt="Kelly">
 <h1>Jogo da Kelly</h1><div class="sub">Aventura Premium em Avaré<br>Ande, corra, pule, pegue flores, estrelas e corações, cumprimente os amigos e chegue na bandeira em 3 fases.</div>
 <button class="big" id="jogar">▶ Jogar</button><br><button class="big" id="instalar">Instalar jogo</button>
 <div class="sub">Botões: ◀ ▶ andar • Correr • Pular</div></div></div>
-<div id="fim"><div class="card"><img src="assets/kelly-5.webp" alt="Kelly comemorando"><h1 id="fimTitulo">Você venceu!</h1><div class="sub" id="fimTexto"></div><button class="big" id="deNovo">Jogar de novo</button></div></div>
+<div id="fim"><div class="card"><img src="assets/kelly-5.webp?v=5" alt="Kelly comemorando"><h1 id="fimTitulo">Você venceu!</h1><div class="sub" id="fimTexto"></div><button class="big" id="deNovo">Jogar de novo</button></div></div>
 <div id="controles"><div class="grupo"><button class="ctl maior" id="esq">◀<br>Andar</button><button class="ctl maior" id="dir">▶<br>Andar</button></div>
 <div class="grupo"><button class="ctl" id="correr">Correr</button><button class="ctl maior" id="pular">Pular</button></div></div>
 </div>
 <script>
+window.addEventListener('error',function(){var e=document.getElementById('erro');if(e)e.style.display='block'});
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this}}
 const cv=document.getElementById('jogo'),ctx=cv.getContext('2d');
-let W=0,H=0,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
-const imgs={};function carregarImg(n){const i=new Image();i.src=n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp';imgs[n]=i}
+let W=0,H=0,DPR=1;function resize(){DPR=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
+const imgs={};function carregarImg(n){const i=new Image();i.src=(n==='fundo'?'assets/fundo-leve.jpg':'assets/'+n+'.webp')+'?v=5';imgs[n]=i}
 carregarImg('fundo');carregarImg('kelly-0');
 const restoImgs=['kelly-1','kelly-2','kelly-3','kelly-4','kelly-5','amigo-0','amigo-1','amigo-2','amigo-3'];
 restoImgs.forEach(n=>{imgs[n]=new Image()});
-function carregarResto(){restoImgs.forEach(n=>{if(!imgs[n].src)imgs[n].src='assets/'+n+'.webp'})}
+function carregarResto(){restoImgs.forEach(n=>{if(!imgs[n].src)imgs[n].src='assets/'+n+'.webp?v=5'})}
 if('requestIdleCallback' in window)requestIdleCallback(carregarResto,{timeout:2500});else setTimeout(carregarResto,1200);
 const FASES=[
  {nome:'Fase 1 — Terraço Florido',meta:8,cor:'#ff5f9e',itens:'🌸'},
@@ -135,7 +138,7 @@ function desenhar(){
  const bg=imgs.fundo;if(bg.complete&&bg.naturalWidth){const esc=Math.max(W/bg.naturalWidth,H/bg.naturalHeight);const bw=bg.naturalWidth*esc,bh=bg.naturalHeight*esc;const off=-(cam*0.18%(bw));ctx.drawImage(bg,off,(H-bh)/2,bw,bh);ctx.drawImage(bg,off+bw,(H-bh)/2,bw,bh)}
  else{ctx.fillStyle='#87ceeb';ctx.fillRect(0,0,W,H)}
  const gy=chaoY();
- if(estado==='menu'){requestAnimationFrame(loop);return}
+ if(estado==='menu')return;
  ctx.save();ctx.translate(-cam,0);
  // chão e plataformas
  plats.forEach(p=>{const y=gy-p.y;ctx.fillStyle=p.elev?'#8a5a2b':'#f4f1e6';ctx.strokeStyle='#d4af37';ctx.lineWidth=3;
@@ -156,7 +159,7 @@ function desenhar(){
   ctx.shadowColor='#ffd23f';ctx.shadowBlur=16;ctx.fillText(it.tipo,it.x,gy-it.y+bob);ctx.shadowBlur=0});
  // amigos
  amigos.forEach(a=>{const im=imgs[a.img];const bob=Math.abs(Math.sin(tempo*4+a.anim))*7;const ah=148,aw=ah*(im.naturalWidth/Math.max(1,im.naturalHeight));
-  if(im.complete)ctx.drawImage(im,a.x-aw/2,gy-ah-bob,aw,ah);ctx.font='900 14px Arial';ctx.fillStyle='#071630';
+  if(im.complete&&im.naturalWidth>0)ctx.drawImage(im,a.x-aw/2,gy-ah-bob,aw,ah);ctx.font='900 14px Arial';ctx.fillStyle='#071630';
   ctx.fillStyle='rgba(255,248,225,.92)';ctx.beginPath();ctx.roundRect(a.x-42,gy-ah-38-bob,84,24,12);ctx.fill();ctx.fillStyle='#071630';ctx.fillText('Amigo(a)',a.x,gy-ah-21-bob)});
  // Kelly
  let pose='kelly-0';
@@ -165,7 +168,7 @@ function desenhar(){
  ctx.save();ctx.translate(kelly.x,gy-kelly.y);if(kelly.dir<0)ctx.scale(-1,1);
  if(kelly.inv>0&&Math.floor(tempo*10)%2)ctx.globalAlpha=.45;
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,4,52,12,0,0,7);ctx.fill();
- if(im.complete)ctx.drawImage(im,-kw/2,-kh,kw,kh);ctx.restore();
+ if(im.complete&&im.naturalWidth>0)ctx.drawImage(im,-kw/2,-kh,kw,kh);ctx.restore();
  ctx.font='900 15px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(7,22,48,.9)';ctx.beginPath();ctx.roundRect(kelly.x-38,gy-kelly.y-kh-34,76,25,12);ctx.fill();
  ctx.fillStyle='#ffe27a';ctx.fillText('Kelly',kelly.x,gy-kelly.y-kh-16);
  // balão de fala
@@ -178,5 +181,7 @@ function desenhar(){
 }
 function loop(t){const dt=Math.min(.033,(t-ultimo)/1000||0);ultimo=t;atualizar(dt);desenhar();requestAnimationFrame(loop)}
 montar();requestAnimationFrame(loop);
-addEventListener('load',()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
+// v5: sem service worker. Remove o velho e limpa caches para nao travar no celular.
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}
+if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});
 </script></body></html>
